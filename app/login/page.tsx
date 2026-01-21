@@ -178,41 +178,39 @@ const Page = () => {
                   className="group relative max-w-fit inline-flex items-center justify-start cursor-pointer tap-highlight-transparent p-2 -m-2 select-none text-gray-300 hover:text-white transition-colors duration-200"
                   data-selected="true"
                 >
-                  <input
-                    aria-label=" "
-                    aria-labelledby="«rp»"
-                    data-react-aria-pressable="true"
-                    tabIndex={0}
-                    className="font-inherit text-[100%] leading-[1.15] m-0 p-0 overflow-visible box-border absolute top-0 w-full h-full opacity-[0.0001] z-[1] cursor-pointer disabled:cursor-default"
-                    type="checkbox"
-                    value=""
-                    defaultChecked={true}
-                    name="isAcceptTerms"
-                    title=""
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="relative inline-flex items-center justify-center shrink-0 overflow-hidden before:content-[''] before:absolute before:inset-0 before:border-solid before:border-2 before:box-border before:border-default after:content-[''] after:absolute after:inset-0 after:scale-50 after:opacity-0 after:origin-center group-data-[selected=true]:after:scale-100 group-data-[selected=true]:after:opacity-100 group-data-[hover=true]:before:bg-default-100 outline-solid outline-transparent group-data-[focus-visible=true]:z-10 group-data-[focus-visible=true]:ring-2 group-data-[focus-visible=true]:ring-focus group-data-[focus-visible=true]:ring-offset-2 group-data-[focus-visible=true]:ring-offset-background after:bg-secondary after:text-secondary-foreground text-secondary-foreground w-5 h-5 me-2 rounded-[calc(var(--heroui-radius-medium)*0.6)] before:rounded-[calc(var(--heroui-radius-medium)*0.6)] after:rounded-[calc(var(--heroui-radius-medium)*0.6)] before:transition-colors group-data-[pressed=true]:scale-95 transition-transform after:transition-transform-opacity after:!ease-linear after:!duration-200 motion-reduce:transition-none"
-                  >
-                    <svg
-                      aria-hidden="true"
-                      fill="none"
-                      role="presentation"
-                      stroke="currentColor"
-                      strokeDasharray="22"
-                      strokeDashoffset="44"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      viewBox="0 0 17 18"
-                      className="z-10 opacity-0 group-data-[selected=true]:opacity-100 pointer-events-none w-4 h-3 transition-opacity motion-reduce:transition-none"
-                      style={{
-                        transition: "stroke-dashoffset 250ms linear 0.2s",
-                      }}
-                    >
-                      <polyline points="1 9 7 14 15 4"></polyline>
-                    </svg>
-                  </span>
+                  <div className="inline-flex mr-4 items-center">
+                    <label className="flex items-center cursor-pointer relative">
+                      <input
+                        type="checkbox"
+                        checked={formData.isAcceptTerms}
+                        onChange={(e) =>
+                          setFormData((prev) => ({
+                            ...prev,
+                            isAcceptTerms: e.target.checked,
+                          }))
+                        }
+                        className="peer h-5 w-5 cursor-pointer transition-all appearance-none rounded shadow hover:shadow-md border border-slate-300 checked:bg-slate-800 checked:border-slate-800"
+                        id="check"
+                      />
+                      <span className="absolute text-white opacity-0 peer-checked:opacity-100 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="h-3.5 w-3.5"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                          stroke="currentColor"
+                          stroke-width="1"
+                        >
+                          <path
+                            fill-rule="evenodd"
+                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                            clip-rule="evenodd"
+                          ></path>
+                        </svg>
+                      </span>
+                    </label>
+                  </div>
+
                   <span
                     id="«rp»"
                     className="relative text-gray-300 select-none transition-colors duration-200 text-sm group-hover:text-white"
