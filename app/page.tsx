@@ -1,65 +1,142 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import Footer from "./layouts/Footer";
+import Navbar from "./layouts/Navbar";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <main className="min-h-screen bg-black text-white relative overflow-hidden">
+        <div className="absolute z-0 -top-20 -right-20 w-148 h-148 rounded-full bg-[#FB03F5] shadow-xl shadow-[#FB03F5]/50 filter blur-[10rem] opacity-60"></div>
+        <div className="absolute z-0 -bottom-60 -left-20 w-104 h-104 rounded-full bg-[#FB03F5] shadow-xl shadow-[#FB03F5]/50 filter blur-[10rem] opacity-60"></div>
+
+        <Navbar />
+
+        {/* Hero Section */}
+        <section className="relative z-10 py-20 px-4">
+          <div className="container max-w-6xl mx-auto text-center">
+            <div className="mb-8">
+              <div className="inline-block p-4 bg-gradient-to-r from-blue-500/20 to-purple-600/20 rounded-2xl border border-white/10 backdrop-blur-sm">
+                <div className="text-6xl font-bold mb-2">Bs</div>
+              </div>
+            </div>
+            <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+              Black Stone Future
+            </h1>
+            <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+              Experience the next generation of rewards and financial growth
+              with cutting-edge stone technology
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Link
+                href="/about"
+                className="px-8 py-4 text-lg font-semibold text-white bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 rounded-xl transition-all shadow-lg hover:shadow-xl transform hover:scale-105"
+              >
+                About Us
+              </Link>
+              <Link
+                href="/features"
+                className="px-8 py-4 text-lg font-semibold text-white border-2 border-white/20 hover:border-white/40 rounded-xl transition-all hover:bg-white/10"
+              >
+                Features
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Feature Grid */}
+        <section className="relative z-10 py-16 px-4">
+          <div className="container max-w-6xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Feature 1 */}
+              <div className="bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 p-6 hover:bg-white/10 transition-all hover:scale-105">
+                <div className="text-blue-400 text-4xl mb-4">🚀</div>
+                <h3 className="text-xl font-bold mb-2">Easy to start</h3>
+                <p className="text-gray-300">
+                  Get started in minutes with our streamlined onboarding process
+                </p>
+              </div>
+
+              {/* Feature 2 */}
+              <div className="bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 p-6 hover:bg-white/10 transition-all hover:scale-105">
+                <div className="text-purple-400 text-4xl mb-4">📈</div>
+                <h3 className="text-xl font-bold mb-2">Trust in stone</h3>
+                <p className="text-gray-300">
+                  Brings growth and stability to your investments
+                </p>
+              </div>
+
+              {/* Feature 3 */}
+              <div className="bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 p-6 hover:bg-white/10 transition-all hover:scale-105">
+                <div className="text-pink-400 text-4xl mb-4">⚡</div>
+                <h3 className="text-xl font-bold mb-2">Live Early Access</h3>
+                <p className="text-gray-300">
+                  Rewards program with exclusive benefits
+                </p>
+              </div>
+
+              {/* Feature 4 */}
+              <div className="bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 p-6 hover:bg-white/10 transition-all hover:scale-105">
+                <div className="text-green-400 text-4xl mb-4">🔒</div>
+                <h3 className="text-xl font-bold mb-2">100% Secure</h3>
+                <p className="text-gray-300">
+                  Your data and investments are protected with enterprise-grade
+                  security
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Energize Your Future Section */}
+        <section className="relative z-10 py-16 px-4">
+          <div className="container max-w-6xl mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div className="text-center lg:text-left">
+                <h2 className="text-3xl md:text-4xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                  Energize Your Future
+                </h2>
+                <div className="mb-8">
+                  <div className="inline-block p-6 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-2xl border border-white/10 backdrop-blur-sm">
+                    <div className="text-6xl font-bold mb-2">Bs</div>
+                  </div>
+                </div>
+                <h3 className="text-2xl font-bold mb-4">
+                  Black Stone Your Vision
+                </h3>
+                <ul className="space-y-3 text-gray-300">
+                  <li className="flex items-start">
+                    <span className="text-green-400 mr-3">✓</span>
+                    <span>Advanced stone materials and technology</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-400 mr-3">✓</span>
+                    <span>Sustainable and eco-friendly solutions</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-400 mr-3">✓</span>
+                    <span>Transparent reward system</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-400 mr-3">✓</span>
+                    <span>Community-driven growth opportunities</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="flex justify-center">
+                <div className="w-64 h-64 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center">
+                  <div className="text-6xl font-bold text-white">Bs</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Footer */}
+        <Footer />
       </main>
-    </div>
+    </>
   );
 }
